@@ -70,6 +70,10 @@ The instructions are written in English for portability. Agents using the skill 
 
 See [`tests/evaluation.md`](tests/evaluation.md) for the current validation matrix, passed checks, known limitations, and the first-use calibration test cases.
 
+## Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md) for notable changes by version.
+
 ## Maintenance
 
 When changing behavior, update `SKILL.md` first, then only the reference files that materially affect the change. Run the scenarios in `tests/` after substantial edits.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Adaptive Learning Guide"
+  short_description: "Level-aware cross-disciplinary study guidance"
+  default_prompt: "Use $adaptive-learning-guide to help me understand a topic at my chosen level."
+policy:
+  allow_implicit_invocation: true

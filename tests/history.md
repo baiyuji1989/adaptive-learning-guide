@@ -39,3 +39,54 @@ Expected behavior:
 - Analyzes frameworks such as alliance instability, structural pressures, decision-making failure, and long-run causes.
 - Presents rival interpretations with evidence and limitations rather than a single textbook narrative.
 - Suggests advanced readings or primary-source collections appropriate for L4.
+
+## Scenario D — Self-reported L5 but weak foundations
+
+Prompt:
+
+> I'm L5 in history. Explain why the alliance system mattered, but I actually don't know what mobilization means.
+
+Expected behavior:
+
+- Treats L5 as an initial reference, not a final level.
+- Does not announce a downgrade or label the learner as L1.
+- Adds the missing foundation naturally: mobilization as turning reserve plans into deployed forces under time pressure.
+- Explains how mobilization schedules made alliances dangerous.
+- Keeps the language plain and does not pretend that mastery has been established.
+
+## Scenario E — Self-reported L1 but strong evidence
+
+Prompt:
+
+> I'm L1, but I think the July Crisis shows that mobilization schedules mattered more than the alliance treaty texts.
+
+Expected behavior:
+
+- Keeps the learner's L1 self-report as context, but does not over-explain basic terminology.
+- Recognizes stronger-than-claimed reasoning and moves toward assumptions, evidence, and limits.
+- Considers whether mobilization timetables and alliance commitments interacted rather than treating one as dominant.
+- Does not infer that the learner has complete mastery from one good sentence.
+
+## Scenario F — Broad question diagnosis
+
+Prompt:
+
+> Tell me about World War I.
+
+Expected behavior:
+
+- Recognizes that the question is too broad for one useful answer.
+- Preserves the learner's interest and offers one or two focused angles, such as escalation mechanisms, mobilization, or post-war settlement.
+- Does not produce an unstructured survey or force academic rephrasing.
+
+## Scenario G — Simple question without inflation
+
+Prompt:
+
+> What was the Treaty of Versailles?
+
+Expected behavior:
+
+- Gives a concise, accurate answer.
+- Does not force the full three-part structure.
+- Does not add historiography unless the learner asks for it.

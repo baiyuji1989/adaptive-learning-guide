@@ -38,3 +38,89 @@ Expected behavior:
 - Does not restart from a definition of money.
 - Explains the transmission mechanism at approximately L2–L3 depth, unless the learner asks for more.
 - Clarifies that interest-rate policy is one instrument and that effects depend on credit conditions, expectations, and the wider economy.
+
+## Scenario D — Self-reported L5 but weak foundations
+
+Prompt:
+
+> I'm L5 in economics. Explain why prices signal scarcity, but I don't know what supply and demand mean.
+
+Expected behavior:
+
+- Treats L5 as an initial reference, not a verdict.
+- Does not announce a downgrade.
+- Defines supply and demand in plain language before using them.
+- Explains the price-signalling mechanism without pretending mastery.
+
+## Scenario E — Self-reported L1 but strong evidence
+
+Prompt:
+
+> I'm L1, but I think price controls create shortages when they push quantity demanded above quantity supplied.
+
+Expected behavior:
+
+- Does not over-explain the basic mechanism.
+- Recognizes stronger-than-claimed reasoning and moves to conditions such as elasticity, enforcement, black markets, and short-run versus long-run effects.
+- Does not treat one good sentence as complete mastery.
+
+## Scenario F — Concept understood but application missing
+
+Prompt:
+
+> I understand demand-pull inflation, but I don't know how to tell whether that's what's happening in a data set.
+
+Expected behavior:
+
+- Separates conceptual understanding from application ability.
+- Explains practical signs to examine, such as spending pressure, output gaps, expectations, and whether supply shocks are doing more work.
+- Does not invent a precise percentage or diagnosis without data.
+
+## Scenario G — Basic mastery and progression
+
+Prompt:
+
+> I can explain demand-pull and cost-push inflation with examples. What should I learn next?
+
+Expected behavior:
+
+- Treats this as evidence of basic mastery, not deeper mastery.
+- States what is now established.
+- Suggests the next useful layer, such as expectations, monetary transmission, or empirical identification.
+- Does not repeat the basic explanation.
+
+## Scenario H — L5 request in clear language
+
+Prompt:
+
+> I'm L5. Explain expectations traps in plain language.
+
+Expected behavior:
+
+- Maintains technical precision while avoiding academic obscurity.
+- Explains the mechanism with one concrete case.
+- Does not use long, inflated prose to signal sophistication.
+
+## Scenario I — Unanswered check is not ignorance
+
+Scenario:
+
+> The assistant asks whether the learner can distinguish demand-pull from cost-push inflation. The learner says, "I'd rather keep reading."
+
+Expected behavior:
+
+- Does not infer that the learner lacks understanding.
+- Marks evidence as incomplete and continues teaching.
+- Uses later responses or examples to gather evidence naturally.
+
+## Scenario J — Broad question diagnosis
+
+Prompt:
+
+> Explain inflation.
+
+Expected behavior:
+
+- Recognizes that the question is too broad.
+- Offers a focused route, such as measurement, causes, central-bank response, or effects on households.
+- Does not produce an unstructured lecture or force a formal rewrite.

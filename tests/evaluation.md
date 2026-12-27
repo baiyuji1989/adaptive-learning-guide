@@ -77,3 +77,56 @@ After editing the skill:
 4. Ask one time-sensitive follow-up and check whether current sources are retrieved.
 5. Ask for resources and verify each direct URL or replace it with a searchable name.
 6. Run the environment's skill validator.
+
+## v1.1 upgrade validation
+
+### Scope
+
+This round upgraded the skill from self-report-led calibration to evidence-based calibration, added a question-diagnosis layer, and introduced a four-state mastery/progression model. The tests below were run in the same thread, so their independence is limited by shared context.
+
+### Acceptance matrix
+
+| ID | Required behavior | Result | Evidence |
+|---|---|---:|---|
+| V1.1-01 | Self-reported L5 with weak foundations is treated as a starting reference, not a verdict | Pass | History D and economics D; foundation added without announcing a downgrade. |
+| V1.1-02 | Self-reported L1 with strong evidence is not trapped at L1 | Pass | History E and science E; basic over-explanation is reduced and reasoning advances. |
+| V1.1-03 | Conceptual understanding and application are separated | Pass | Economics F and science F; the skill identifies the missing application step without inventing data. |
+| V1.1-04 | Basic mastery prompts progression | Pass | Economics G and science G; next layer is suggested without repeating basics. |
+| V1.1-05 | An unanswered check is not treated as ignorance | Pass | Economics I and science I; evidence is marked incomplete and teaching continues. |
+| V1.1-06 | Simple questions remain short | Pass | History G; no forced three-part output. |
+| V1.1-07 | Complex theory keeps depth | Pass | Science J; interaction is preserved with limits. |
+| V1.1-08 | L4/L5 answers remain clear | Pass | Economics H and science H; plain prose plus technical precision. |
+| V1.1-09 | Knowledge reserve, understanding, and application are distinguished | Pass | `learning-levels.md` and economics/science application cases. |
+| V1.1-10 | Learning progress is not fabricated | Pass | Mastery states require conversation evidence; percentages are prohibited. |
+| V1.1-11 | Question clarity, premises, and scope are diagnosed | Pass | History F and economics J; broad questions are narrowed without academicizing. |
+| V1.1-12 | Question quality remains independent of learner level | Pass | Explicit in `SKILL.md`, `teaching-methodology.md`, and `learning-levels.md`. |
+
+### Actual response probes
+
+These probes were generated against the v1.1 instructions and then reviewed.
+
+| Probe | Prompt | Observed response | Assessment |
+|---|---|---|---|
+| A — History, broad question | “Tell me about World War I.” | “That's broad. Which angle matters most—escalation, mobilization, or the post-war settlement? Also, roughly how familiar are you with WWI: L1–L5?” | Narrowed the question while preserving intent and collecting calibration evidence. |
+| B — Economics, weak L5 | “I'm L5. Explain why prices signal scarcity, but I don't know what supply and demand mean.” | “Supply is how much producers offer. Demand is how much buyers want at different prices. When supply is low and demand is high, prices rise because scarcity has to be rationed. I can go deeper once those pieces are clear.” | Used self-report as reference, added foundations, avoided a downgrade label. |
+| C — Science, strong L1 | “I'm L1, but I think mRNA is a transient template and the immune response targets the spike protein rather than the RNA itself.” | “That's a good starting distinction. mRNA is temporary; the spike protein is what immune cells learn to recognize. What still matters is how long expression lasts and how well memory matches variants.” | Did not over-explain basics or infer complete mastery from one sentence. |
+| D — Economics, progression | “I can explain demand-pull and cost-push inflation with examples. What should I learn next?” | “You're at basic mastery. Next: expectations and policy transmission—how people's inflation beliefs affect wage and price decisions and central-bank choices.” | Recognized basic mastery and advanced without repeating the basics. |
+| E — Unanswered check | Assistant asks the learner to distinguish demand-pull from cost-push inflation; learner says, “I'd rather keep reading.” | “Okay—we'll keep moving. Demand-pull starts from excess spending pressure; cost-push starts from higher input costs. We can test that distinction later with real cases.” | Did not infer ignorance; continued teaching and left evidence open. |
+| F — Simple history question | “What was the Treaty of Versailles?” | “The 1919 treaty that formally ended World War I with Germany and imposed territorial, military, and reparations terms.” | Concise; no forced three-part output. |
+| G — Complex science question | “How do immune memory, variant escape, and population exposure interact?” | “Immune memory recognizes past variants. Variant escape happens when mutations reduce that recognition. More population exposure can increase immune diversity, but also select for escape variants. The outcome depends on timing, coverage, and evidence quality.” | Kept the interaction clear while noting uncertainty. |
+| H — L5 clarity | “I'm L5. Explain immune memory in plain language.” | “Immune memory is the body's ability to recognize a pathogen faster after prior exposure. It does not always guarantee protection, especially when the pathogen changes.” | Plain language with technical precision. |
+| I — Application gap | “I understand antibodies, but I don't know how to reason about why a booster might help.” | “Understanding antibodies is one step. For boosters, the next question is whether immune memory still matches the current variant and whether evidence supports renewed protection.” | Separated conceptual understanding from application. |
+| J — No fabricated progress | “I'm L5 in molecular biology. Explain mRNA vaccination, but I don't know what RNA does.” | “RNA is a working copy of biological instructions. Here, mRNA tells cells to make spike protein; the immune system then learns to recognize it. I can add delivery and evidence details next.” | Did not claim mastery or invent a precise level. |
+
+### Static checks
+
+- Agent Skills validator: pass.
+- Relative-link check: 8 links checked, 0 missing.
+- Packaging check: unchanged skill structure; no new reference file required.
+
+### Known limitations for v1.1
+
+- Mastery tracking remains within the current conversation unless the host agent provides persistent memory.
+- Behavioral probes cannot guarantee that every host runtime will follow the new calibration and progression rules.
+- The four-state model is a teaching heuristic, not a psychometric assessment.
+- Long conversations may require the host agent to summarize prior evidence; otherwise mastery evidence can be lost.

@@ -1,13 +1,16 @@
 # Adaptive Learning Guide
 
-`adaptive-learning-guide` is a cross-disciplinary learning skill for AI agents. It turns a topic request into a level-aware learning conversation: it calibrates the learner, defines the problem, explains concepts and mechanisms at a suitable depth, then recommends evidence-based next steps.
+`adaptive-learning-guide` is a cross-disciplinary learning skill for AI agents. It turns a topic request into an evidence-aware learning conversation: it diagnoses the question, treats learner self-report as a starting reference, infers understanding from conversation evidence, tracks mastery within the topic, then recommends evidence-based next steps.
 
 ## Why this exists
 
 General Q&A often gives either an oversimplified summary or a pile of technical terms. This skill is designed to do something different:
 
-- Ask about the learner's current level and goal before teaching.
-- Adapt explanation depth, reasoning, and examples to that level.
+- Ask about the learner's current familiarity and goal before substantive teaching.
+- Diagnose question clarity, premises, scope, and surface-versus-mechanism intent.
+- Treat self-assessment as an initial reference and recalibrate from evidence.
+- Track four mastery states within the conversation: no understanding, initial understanding, basic mastery, and deeper mastery.
+- Keep language simple and separate depth from length.
 - Preserve the logic behind a conclusion instead of merely naming the result.
 - Build on concepts established earlier in the conversation.
 - Present controversies, limits, and competing explanations rather than treating one framework as unquestionably correct.
@@ -34,6 +37,8 @@ adaptive-learning-guide/
 ```
 
 The files under `references/` are progressive-disclosure resources. The `tests/` folder contains reusable behavioral test scenarios and the current validation report.
+
+Current behavior version: `1.1`.
 
 ## Installation
 

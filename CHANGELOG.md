@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [1.1] - 2026-12-26
+
+### Added
+
+- Question diagnosis for clarity, premises, scope, and mechanism-seeking intent.
+- Evidence-based level calibration instead of self-report-only calibration.
+- Four-state mastery tracking: not established, initial understanding, basic mastery, deeper mastery.
+- Lightweight topic progression based on conversation evidence.
+- Stronger language discipline for plain, concise, and technically precise explanations.
+
+### Changed
+
+- Reduced default testing and made observation the primary comprehension check.
+- Clarified that question quality is independent of learner level.
+
 ## [0.1.2] - 2026-12-26
 
 ### Added

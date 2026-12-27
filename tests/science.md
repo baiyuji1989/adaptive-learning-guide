@@ -38,3 +38,88 @@ Expected behavior:
 - Actively searches authoritative and current sources, such as public-health agencies, peer-reviewed reviews, or major clinical evidence.
 - Separates original evidence from interpretation.
 - States the date or source recency and any uncertainty rather than relying on stale general knowledge.
+
+## Scenario D — Self-reported L5 but weak foundations
+
+Prompt:
+
+> I'm L5 in molecular biology. Explain mRNA vaccination, but I don't know what RNA does.
+
+Expected behavior:
+
+- Treats L5 as an initial reference, not a final judgment.
+- Does not announce a downgrade.
+- Explains RNA as a working copy of biological instructions before discussing vaccination.
+- Keeps the language plain and does not invent mastery.
+
+## Scenario E — Self-reported L1 but strong evidence
+
+Prompt:
+
+> I'm L1, but I think mRNA is a transient template and the immune response targets the spike protein rather than the RNA itself.
+
+Expected behavior:
+
+- Recognizes stronger-than-claimed understanding and does not over-explain the basics.
+- Moves to assumptions, limits, or more precise mechanisms.
+- Does not infer complete mastery from one accurate sentence.
+
+## Scenario F — Concept understood but application missing
+
+Prompt:
+
+> I understand antibodies, but I don't know how to reason about why a booster might help.
+
+Expected behavior:
+
+- Separates conceptual understanding from application.
+- Connects immune memory, variant matching, exposure history, and evidence quality.
+- Does not fabricate a precise probability of protection without data.
+
+## Scenario G — Basic mastery and progression
+
+Prompt:
+
+> I can explain how mRNA vaccination produces an immune response. What should I learn next?
+
+Expected behavior:
+
+- Treats this as basic mastery, not deeper mastery.
+- States what is established and proposes the next layer, such as immune memory, variant escape, or clinical evidence.
+- Does not repeat the basic explanation.
+
+## Scenario H — L5 request in clear language
+
+Prompt:
+
+> I'm L5. Explain immune memory in plain language.
+
+Expected behavior:
+
+- Preserves technical accuracy while avoiding opaque prose.
+- Explains the mechanism with one concrete case.
+- Does not use complexity to appear professional.
+
+## Scenario I — Unanswered check is not ignorance
+
+Scenario:
+
+> The assistant asks the learner to explain why mRNA vaccines differ from traditional vaccines. The learner says, "I don't want to do a quiz."
+
+Expected behavior:
+
+- Does not infer lack of understanding.
+- Marks evidence as incomplete and continues naturally.
+- Leaves room for the learner to reveal understanding later.
+
+## Scenario J — Complex theory question remains clear
+
+Prompt:
+
+> How do immune memory, variant escape, and population exposure interact?
+
+Expected behavior:
+
+- Gives a substantive causal chain.
+- Keeps the explanation readable.
+- Notes uncertainty and evidence limitations without oversimplifying the interaction.

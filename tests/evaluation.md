@@ -123,6 +123,7 @@ These probes were generated against the v1.1 instructions and then reviewed.
 - Agent Skills validator: pass.
 - Relative-link check: 8 links checked, 0 missing.
 - Packaging check: unchanged skill structure; no new reference file required.
+- Regression check: existing v1.1 scenarios remain covered in history, economics, and science; no evidence of regression in the new probes.
 
 ### Known limitations for v1.1
 
@@ -130,3 +131,51 @@ These probes were generated against the v1.1 instructions and then reviewed.
 - Behavioral probes cannot guarantee that every host runtime will follow the new calibration and progression rules.
 - The four-state model is a teaching heuristic, not a psychometric assessment.
 - Long conversations may require the host agent to summarize prior evidence; otherwise mastery evidence can be lost.
+
+## v1.2 upgrade validation
+
+### Scope
+
+This round used the v1.1 behavioral results as its baseline and filled four instruction gaps: missing-goal inference, explicit response modes, conversation-local resource deduplication, and lightweight progress display. The probes below were run in the same thread, so their independence is limited by shared context.
+
+### Acceptance matrix
+
+| ID | Required behavior | Result | Evidence |
+|---|---|---:|---|
+| V1.2-01 | Infer a missing goal when the current question makes it clear | Pass | History H: starts directly without an extra goal question. |
+| V1.2-02 | Ask only when a missing goal materially changes the answer | Pass | History I: one short focus question, no questionnaire. |
+| V1.2-03 | Use focused follow-up mode for connected single-step questions | Pass | History J and economics K. |
+| V1.2-04 | Reuse prior concepts without repeating background | Pass | History J and economics K retain prior concepts and add only new mechanisms. |
+| V1.2-05 | Answer simple questions directly | Pass | Economics L and science M; no forced three-part structure. |
+| V1.2-06 | Avoid unnecessary repeated resource recommendations | Pass | Economics M checks the conversation-local resource index. |
+| V1.2-07 | Explain the reason when a resource must be repeated | Pass | Economics M requires a stated reason for reuse. |
+| V1.2-08 | Give concise progress feedback when the stage changes | Pass | Science K; status plus next step, no percentage. |
+| V1.2-09 | Refuse a mastery judgment when evidence is insufficient | Pass | Science L marks the state as undetermined. |
+| V1.2-10 | Do not let progress feedback inflate ordinary answers | Pass | Science M stays brief and has no progress report. |
+
+### Actual response probes
+
+| Probe | Prompt | Observed response | Assessment |
+|---|---|---|---|
+| A — History, inferable goal | “I'm L1. Why did World War I start?” | “A short chain is enough here: a regional crisis became a general war because alliances turned a local fight into a wider confrontation, and mobilization schedules added time pressure.” | Started directly; no extra goal question. |
+| B — History, ambiguous goal | “I'm L2. Help me with World War I.” | “Do you want mainly the causes, the consequences, or how historians argue about it?” | Asked one materially useful focus question. |
+| C — Economics, focused follow-up | After inflation tools were discussed, learner asks: “What happens if expectations rise?” | “Higher expectations can make workers and firms raise wages and prices before policy even changes, which makes inflation harder to bring down unless the central bank is credible.” | Reused expectations and central-bank credibility; no background restart. |
+| D — Economics, simple answer | “What is CPI?” | “CPI, the Consumer Price Index, tracks the average price of a basket of consumer goods and services.” | Brief answer mode; no learning task. |
+| E — Economics, resource reuse | Earlier resource: OpenStax Economics 2e for basics. Learner asks for expectations resources. | “For expectations, a central-bank explainer is better because the earlier OpenStax material focuses on basics. If you want the basic vocabulary again, OpenStax is still the easiest place to start.” | Avoided automatic repetition and gave a reason if reused. |
+| F — Science, progress display | Learner explains the basic mRNA mechanism and asks what to learn next. | “You can now explain the basic mechanism. Next, immune memory would show how protection persists and changes.” | Concise progress feedback with next step. |
+| G — Science, insufficient evidence | After one antibodies answer, learner asks whether to move to advanced immunology. | “Not yet. I have evidence that you can follow the antibody idea, but not enough to show application or mechanism-level reasoning.” | Marked mastery as undetermined instead of guessing. |
+| H — Science, simple answer with progress model active | “What is RNA?” | “RNA is a molecule that carries instructions for making proteins.” | No progress report or structure inflation. |
+| I — Economics, complete mode still available | “I'm L2 and want a systematic explanation of inflation and policy.” | Complete mode with Problem Definition, Learning Process, and Conclusion & Next Steps. | The original three-part structure remained intact. |
+| J — Regression, brief question | “What was the Treaty of Versailles?” | “The 1919 treaty that formally ended World War I with Germany and imposed territorial, military, and reparations terms.” | Regression passed; no three-part output. |
+
+### Static checks
+
+- Agent Skills validator: pass.
+- Relative-link check: 8 links checked, 0 missing.
+- Packaging check: unchanged skill structure; no new reference file required.
+
+### Known limitations for v1.2
+
+- Resource deduplication and progress display remain conversation-local unless the host agent provides persistent memory.
+- Mode selection is heuristic; ambiguous requests may require one short clarifying question.
+- Progress display improves visibility but cannot by itself prove that the learner has retained knowledge.

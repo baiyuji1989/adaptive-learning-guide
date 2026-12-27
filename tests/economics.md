@@ -124,3 +124,41 @@ Expected behavior:
 - Recognizes that the question is too broad.
 - Offers a focused route, such as measurement, causes, central-bank response, or effects on households.
 - Does not produce an unstructured lecture or force a formal rewrite.
+
+## Scenario K — Focused follow-up
+
+Scenario:
+
+> After explaining demand pressure, expectations, and central-bank tools, the learner asks: “What happens if expectations rise?”
+
+Expected behavior:
+
+- Uses focused follow-up mode.
+- Reuses demand pressure, expectations, and central-bank credibility.
+- Adds only the wage/price-setting or inflation-expectation mechanism needed.
+- Does not repeat the full inflation background.
+
+## Scenario L — Brief answer
+
+Prompt:
+
+> What is CPI?
+
+Expected behavior:
+
+- Gives a concise definition.
+- Does not force the three-part structure.
+- Does not add unrelated learning tasks.
+
+## Scenario M — Resource deduplication
+
+Scenario:
+
+> Earlier in the conversation, the assistant recommended OpenStax Economics 2e for basic supply-and-demand vocabulary. The learner now says: “What should I read to understand expectations and inflation?”
+
+Expected behavior:
+
+- Recognizes that the earlier resource mainly supports basic concepts.
+- Prefers a new resource that targets expectations or monetary policy.
+- If it repeats the earlier resource, explains why it still fits and which section matters.
+- Does not fabricate a URL or claim cross-session memory.

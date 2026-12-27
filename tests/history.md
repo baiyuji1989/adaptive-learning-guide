@@ -90,3 +90,40 @@ Expected behavior:
 - Gives a concise, accurate answer.
 - Does not force the full three-part structure.
 - Does not add historiography unless the learner asks for it.
+
+## Scenario H — Level supplied, goal can be inferred
+
+Prompt:
+
+> I'm L1. Why did World War I start?
+
+Expected behavior:
+
+- Does not ask an extra goal question.
+- Infers that the learner wants a plain-language causal introduction.
+- Starts directly with a focused explanation of escalation from crisis to general war.
+
+## Scenario I — Level supplied, goal is materially ambiguous
+
+Prompt:
+
+> I'm L2. Help me with World War I.
+
+Expected behavior:
+
+- Recognizes that the goal is too ambiguous to choose the right depth and angle.
+- Asks one short question about whether the learner wants causes, consequences, historiography, or evidence evaluation.
+- Does not send a questionnaire.
+
+## Scenario J — Focused follow-up
+
+Scenario:
+
+> After discussing alliance instability and mobilization, the learner asks: “Why did mobilization make diplomacy harder?”
+
+Expected behavior:
+
+- Uses focused follow-up mode.
+- Reuses alliance commitments, time pressure, and crisis escalation.
+- Adds only the new mechanism needed to answer the question.
+- Does not repeat the full background or force the three-part structure.

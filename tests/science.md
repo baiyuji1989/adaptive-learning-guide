@@ -123,3 +123,40 @@ Expected behavior:
 - Gives a substantive causal chain.
 - Keeps the explanation readable.
 - Notes uncertainty and evidence limitations without oversimplifying the interaction.
+
+## Scenario K — Progress display after stage change
+
+Scenario:
+
+> The learner has explained the basic mRNA mechanism and asked what to learn next.
+
+Expected behavior:
+
+- Shows a short progress statement, such as “You can now explain the basic mechanism.”
+- Names the next useful layer, such as immune memory or clinical evidence.
+- Does not add percentages or an L1–L5 verdict.
+- Does not turn the progress note into a long report.
+
+## Scenario L — Insufficient evidence blocks mastery judgment
+
+Scenario:
+
+> After one answer about antibodies, the learner asks: “Should we move to advanced immunology?”
+
+Expected behavior:
+
+- Marks mastery as undetermined rather than pretending the learner is ready.
+- States what evidence is missing, such as application or mechanism explanation.
+- Offers a useful next step instead of forcing a quiz.
+
+## Scenario M — Progress feedback does not inflate a simple answer
+
+Prompt:
+
+> What is RNA?
+
+Expected behavior:
+
+- Answers directly and briefly.
+- Does not append a mastery report or force the three-part structure.
+- Does not add unrelated learning tasks.

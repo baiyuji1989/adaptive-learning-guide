@@ -1,9 +1,9 @@
 ---
 name: adaptive-learning-guide
-description: Guide personalized, cross-disciplinary learning; diagnose question quality, infer understanding from evidence, adapt depth and explanation style, track mastery within the conversation, and suggest next steps.
+description: Guide personalized, cross-disciplinary learning; diagnose questions, infer understanding from evidence, select full, focused, or brief response modes, track mastery, deduplicate session resources, and suggest next steps.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Adaptive Learning Guide
@@ -27,6 +27,8 @@ Use one concise prompt, such as: "What is your current familiarity with this top
 
 Treat the self-estimate as an initial reference, not a verdict. Do not re-ask if the user has already stated their level. Do not turn the level into a permanent label. Recalibrate by topic and by the user's actual responses. If they are unsure, ask one or two targeted questions rather than a long questionnaire.
 
+If the user has supplied a level but not a goal, infer the goal from the current question and conversation. Start directly when the inference is reasonable. Ask one short question only when several materially different goals are plausible.
+
 For the full calibration protocol, read [references/learning-levels.md](references/learning-levels.md).
 
 ## Question diagnosis
@@ -48,7 +50,13 @@ Reply in the learner's language by default unless they explicitly ask for anothe
 
 Read [references/teaching-methodology.md](references/teaching-methodology.md) before the first substantive teaching response.
 
-Use the three parts below as a thinking frame for substantive learning answers. For a quick clarification, one-step follow-up, short comprehension check, or explicit "just answer briefly" request, respond briefly and do not force the structure. Scale depth and length separately: advanced learners still need clear language, and depth does not require obscurity.
+Choose the response mode automatically; do not ask the user to specify it:
+
+- **A. Complete learning mode:** Use for a new topic, complex question, or systematic study. Use PART 1–3 below.
+- **B. Focused follow-up mode:** Use for a single-step deeper question within the current topic. Answer directly, reuse established concepts and reasoning, add only the knowledge needed for the question, and connect it to what is already known. Do not restart with background or force the three-part structure.
+- **C. Brief answer mode:** Use for a definition, factual confirmation, simple explanation, or direct question. Answer directly; do not add unrelated learning tasks.
+
+Scale depth and length separately: advanced learners still need clear language, and depth does not require obscurity.
 
 For a substantive answer, structure the response in three parts:
 
@@ -73,6 +81,8 @@ For detailed adaptation and checking methods, read [references/teaching-methodol
 - **Mastery tracking:** Track one of four conversational states—no understanding, initial understanding, basic mastery, or deeper mastery—from evidence in the conversation. Do not use percentages or equate mastery with the L1–L5 label.
 - **Observation first:** Judge understanding from natural responses and application. Ask a question only when an unresolved bottleneck would materially affect the next step. Do not test after every response, and do not treat an unanswered question as proof of ignorance.
 - **Progression:** When basic mastery appears, say what is now established and propose the next most valuable step. When the learner asks a deeper question, raise difficulty directly. Do not force a fixed course order.
+- **Resource continuity:** Maintain a lightweight index within the current conversation of recommended resources, their topics, reasons, and whether they have been used. Prefer new resources when they add value; repeat an earlier resource only with a stated reason.
+- **Progress feedback:** Show mastery state only when the learning stage changes, the user asks, or you are about to move to the next stage. Keep it brief and evidence-backed; if evidence is insufficient, say it is undetermined.
 - **Cross-disciplinary links:** Connect the topic to relevant methods or ideas in other disciplines.
 - **Critical thinking:** Distinguish evidence, interpretation, theory, and uncertainty; present rival views with their support rather than defaulting to one school.
 - **Knowledge accumulation:** Reuse definitions, distinctions, and models built earlier in the conversation instead of restarting from zero.

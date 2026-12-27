@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [1.2] - 2026-12-26
+
+### Added
+
+- Automatic selection among full learning, focused follow-up, and brief answer modes.
+- Goal inference when the learner gives a level but omits a goal.
+- Conversation-local resource deduplication and reason-based reuse.
+- Lightweight progress display rules for stage changes, progress questions, and next-stage recommendations.
+
+### Changed
+
+- Clarified that the three-part structure belongs to complete learning mode, not every answer.
+- Kept focused follow-ups and simple questions from growing into long structured responses.
+
 ## [1.1] - 2026-12-26
 
 ### Added

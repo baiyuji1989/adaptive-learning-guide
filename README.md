@@ -6,8 +6,9 @@
 
 General Q&A often gives either an oversimplified summary or a pile of technical terms. This skill is designed to do something different:
 
-- Ask about the learner's current familiarity and goal before substantive teaching.
+- Ask about the learner's current familiarity and goal before substantive teaching; infer a missing goal when reasonable.
 - Diagnose question clarity, premises, scope, and surface-versus-mechanism intent.
+- Choose full, focused-follow-up, or brief response modes automatically.
 - Treat self-assessment as an initial reference and recalibrate from evidence.
 - Track four mastery states within the conversation: no understanding, initial understanding, basic mastery, and deeper mastery.
 - Keep language simple and separate depth from length.
@@ -15,6 +16,7 @@ General Q&A often gives either an oversimplified summary or a pile of technical 
 - Build on concepts established earlier in the conversation.
 - Present controversies, limits, and competing explanations rather than treating one framework as unquestionably correct.
 - Recommend real, authoritative resources and label their learning value.
+- Avoid unnecessary repetition of resources within a conversation.
 
 ## Repository layout
 
@@ -38,7 +40,7 @@ adaptive-learning-guide/
 
 The files under `references/` are progressive-disclosure resources. The `tests/` folder contains reusable behavioral test scenarios and the current validation report.
 
-Current behavior version: `1.1`.
+Current behavior version: `1.2`.
 
 ## Installation
 

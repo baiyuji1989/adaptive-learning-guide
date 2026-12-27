@@ -50,6 +50,15 @@ Recommend a small number of high-value resources, not an exhaustive list. For ea
 - Why it suits this learner and next step.
 - Whether it is introductory, intermediate, advanced, or research-level.
 
+Within the current conversation, maintain a lightweight resource index:
+
+- recommended resource name;
+- the topic it supports;
+- why it was recommended;
+- whether it has already been used or discussed.
+
+Before recommending again, check whether the resource still adds value. Prefer a new resource when it covers a different gap. If an earlier resource remains the best fit, repeat it only with a short reason—for example, that it is still the clearest introduction or that the new question belongs to the same section. This is conversation-local memory only; do not claim cross-session tracking unless the host agent provides persistent memory.
+
 ## Link integrity
 
 Do not fabricate:
